@@ -61,33 +61,63 @@ shares with Windows permissions, backups and migrations — behind one fast, aud
 
 ## 🚀 Quick start
 
-Spin up a demo Samba 4 domain with the panel and the agent in one container:
+### 🐳 Try it in a minute — Docker
+
+A demo Samba 4 domain with the panel and the agent already connected, in one container:
 
 ```bash
-docker run -d --name ad-manager --hostname dc1 --cap-add SYS_ADMIN -p 8443:8443 jniltinho/ad-manager
+docker run -d --name ad-manager --hostname dc1 --cap-add SYS_ADMIN \
+  -p 8443:8443 jniltinho/ad-manager
 ```
+
+The first start takes about a minute (it provisions the domain). The log then shows the URL, the user and the
+generated password:
 
 ```bash
-docker logs ad-manager      # URL, user and the generated password
+docker logs ad-manager
 ```
 
-Open `https://localhost:8443` and sign in. The same image is on GitHub Packages
-(`ghcr.io/jniltinho/ad-manager`). More in the [Docker guide](docs/docker.md).
+Open `https://localhost:8443`, accept the certificate warning and sign in as `Administrator`.
 
-**On a real server** (Ubuntu 26.04), install the `.deb` from
-[Releases](https://github.com/jniltinho/ad-manager/releases/latest), start the services and finish in the browser:
+> The image is for testing and demos, and is also on GitHub Packages (`ghcr.io/jniltinho/ad-manager`). Your own
+> domain and password, Docker Compose, data and certificates are in the [Docker guide](docs/docker.md).
 
-```bash
-sudo apt install --no-install-recommends ./ad-manager_X.Y.Z_amd64.deb
-```
+### 🖥️ Install on a server — Ubuntu 26.04
 
-```bash
-sudo systemctl enable --now ad-manager ad-manager-agent && sudo cat /opt/ad-manager/data/setup-token
-```
+1. Download the `.deb` from [Releases](https://github.com/jniltinho/ad-manager/releases/latest) and install it:
 
-Then open `https://<server IP>:8443` and enter the token: the **setup wizard** does the rest automatically — it
-installs and configures Samba as a new domain controller, an additional DC or a file server, or connects the panel
-to an existing Active Directory, writing the configuration for you ([installation guide](docs/installation.md)).
+   ```bash
+   sudo apt install --no-install-recommends ./ad-manager_X.Y.Z_amd64.deb
+   ```
+
+2. Start the services:
+
+   ```bash
+   sudo systemctl enable --now ad-manager ad-manager-agent
+   ```
+
+3. Read the setup token (valid for 24 hours):
+
+   ```bash
+   sudo cat /opt/ad-manager/data/setup-token
+   ```
+
+4. Open `https://<server IP>:8443` and enter the token.
+
+The **setup wizard** does the rest automatically: it installs and configures Samba as a new domain controller, an
+additional DC or a file server, or connects the panel to an existing Active Directory, and writes the configuration
+for you. Samba provisioning and domain changes only start after you click **Install now** on the review screen
+([installation guide](docs/installation.md)).
+
+<p align="center">
+  <img src="docs/screenshots/setup-3-role.png" alt="Setup wizard: what this server should be" width="70%">
+</p>
+
+### 💻 Desktop app
+
+Download the app for Linux, Windows or macOS from
+[Releases](https://github.com/jniltinho/ad-manager/releases/latest) and enter the panel's URL, user and password on
+its first screen ([desktop guide](docs/desktop.md)).
 
 ## 🧩 Under the hood
 
