@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+—
+
+## [0.31.0] — 2026-12-10
+
+**The domain's password policy in Settings, with a notice of when passwords expire, and the toolchain's security
+releases.**
+
 ### Added
 - Settings › Password policy: the domain's default password policy (complexity, length, history, minimum and maximum
   age, lockout) is also a Settings tab (`?tab=password`), with the form of the Users dialog. With a maximum age above
