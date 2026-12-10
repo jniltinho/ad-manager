@@ -13,6 +13,7 @@
   <a href="https://github.com/jniltinho/ad-manager/releases/latest"><img src="https://img.shields.io/github/v/release/jniltinho/ad-manager?color=blue" alt="Release"></a>
   <a href="https://github.com/jniltinho/ad-manager/releases"><img src="https://img.shields.io/github/downloads/jniltinho/ad-manager/total?color=blue&label=downloads" alt="Downloads"></a>
   <a href="https://github.com/jniltinho/ad-manager/stargazers"><img src="https://img.shields.io/github/stars/jniltinho/ad-manager?style=flat&color=yellow" alt="Stars"></a>
+  <a href="https://github.com/jniltinho/ad-manager/pkgs/container/ad-manager"><img src="https://img.shields.io/badge/ghcr.io-ad--manager-blue?logo=docker&logoColor=white" alt="Container image"></a>
   <img src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-555" alt="Platforms">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
@@ -36,7 +37,7 @@ shares with Windows permissions, backups and migrations — behind one fast, aud
 
 <table>
   <tr>
-    <td width="33%" valign="top"><b>👤 Directory, done right</b><br>Users, groups, OUs, computers and password policy. Password generator and <b>self-service reset links</b>.</td>
+    <td width="33%" valign="top"><b>👤 Directory, done right</b><br>Users, groups, OUs, computers and the domain's password policy, with a notice of <b>when passwords expire</b>. Password generator and <b>self-service reset links</b>.</td>
     <td width="33%" valign="top"><b>🗂️ Shares with real NTFS ACLs</b><br>Folders and shares on Samba with Windows permissions, history and one-click restore.</td>
     <td width="33%" valign="top"><b>💾 Backup, sync &amp; SSH</b><br>Back up DCs, file servers and the panel on a schedule; pull folders from any SMB server; open an <b>SSH terminal</b> to any managed server.</td>
   </tr>
@@ -70,7 +71,8 @@ docker run -d --name ad-manager --hostname dc1 --cap-add SYS_ADMIN -p 8443:8443 
 docker logs ad-manager      # URL, user and the generated password
 ```
 
-Open `https://localhost:8443` and sign in. More in the [Docker guide](docs/docker.md).
+Open `https://localhost:8443` and sign in. The same image is on GitHub Packages
+(`ghcr.io/jniltinho/ad-manager`). More in the [Docker guide](docs/docker.md).
 
 **On a real server** (Ubuntu 26.04), install the `.deb` from
 [Releases](https://github.com/jniltinho/ad-manager/releases/latest), start the services and finish in the browser:
