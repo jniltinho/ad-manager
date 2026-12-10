@@ -17,6 +17,8 @@ releases.**
   age, lockout) is also a Settings tab (`?tab=password`), with the form of the Users dialog. With a maximum age above
   0 the form says that passwords expire after that many days — the administrators' too; Samba provisions a domain
   with 42 days.
+- The all-in-one image is also published to GitHub Packages by the release workflow:
+  `ghcr.io/jniltinho/ad-manager:<version>` and `:latest`.
 
 ### Changed
 - Toolchain: Go 1.27.5 (security fixes to `net/http`, `encoding/json` and `mime`), Echo v5.4.7 (five releases with

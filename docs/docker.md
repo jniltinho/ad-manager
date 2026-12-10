@@ -117,6 +117,10 @@ the distro's Samba, Redis and supervisord). The files are in `docker/allinone/`:
 To publish to Docker Hub, sign in with `docker login` and run `make docker-push`, which pushes the version and
 `:latest`. `IMAGE=other/name make docker-push` publishes to another repository.
 
+Every release also publishes the same image to GitHub Packages, from its release workflow:
+`ghcr.io/jniltinho/ad-manager:<version>` and `:latest` (use it in place of `jniltinho/ad-manager` in the commands of
+this page).
+
 ## Data and restarts
 
 | Volume | What it keeps |

@@ -155,6 +155,13 @@ curl -s "https://hub.docker.com/v2/repositories/jniltinho/ad-manager/tags?page_s
 
 Expect `latest` and `X.Y.Z` with the same digest.
 
+The release workflow's `image` job pushes the same image to GitHub Packages by itself
+(`ghcr.io/jniltinho/ad-manager:X.Y.Z` and `:latest`); check it:
+
+```bash
+gh api /users/jniltinho/packages/container/ad-manager/versions -q '.[0].metadata.container.tags'
+```
+
 ## Guardrails
 
 - Never push a tag before check, tests and the CI of that commit are green.

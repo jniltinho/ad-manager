@@ -2,8 +2,9 @@
 # job builds the SPA, the server for linux (amd64) and the .deb, the desktop jobs build the desktop app (desktop/, Go +
 # Wails, with the tag's version) for Linux (an AppImage and the bare binary's .tar.gz) and Windows in its toolchain image and for macOS
 # natively as a universal (Apple Silicon + Intel) .app, ad-hoc signed; the last job publishes everything in one release
-# with the gh CLI, with the notes of that version in CHANGELOG.md and one checksums.txt. The Fyne and Rust desktop
-# apps in archive/ are archived.
+# with the gh CLI, with the notes of that version in CHANGELOG.md and one checksums.txt. The image job pushes the
+# all-in-one image of the tag to GitHub Packages (ghcr.io), beside the release. The Fyne and Rust desktop apps in
+# archive/ are archived.
 name: release
 
 on:
@@ -141,6 +142,34 @@ jobs:
           name: desktop-macos
           path: desktop/dist/*.zip
           if-no-files-found: error
+
+  # The all-in-one image (docker/allinone, docs/docker.md) of the tag on GitHub Packages, as X.Y.Z and latest; its
+  # source label links the package to this repository. It does not hold the release back: Docker Hub is pushed by
+  # hand (make docker-push).
+  image:
+    needs: [ci, version]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build and push to ghcr.io
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build --pull -f docker/allinone/Dockerfile \
+            --build-arg VERSION="v$VERSION" --build-arg COMMIT="$(git rev-parse --short HEAD)" \
+            --build-arg BUILDTIME="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            -t "$IMAGE:$VERSION" -t "$IMAGE:latest" .
+          docker push "$IMAGE:$VERSION"
+          docker push "$IMAGE:latest"
 
   publish:
     needs: [linux, desktop-linux-windows, desktop-macos]
