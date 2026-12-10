@@ -2,15 +2,15 @@
 
 ## Requirements
 
-Go 1.27+, Node 24, Docker (test Samba; Windows labs in `dockur/windows` containers, on KVM), Vagrant + VirtualBox (Samba labs). The frontend uses **Vite+** as the project's local
-CLI (`vite-plus` in `devDependencies`; `vp dev/build/check/test` via `npm run …`), with no need for a global `vp`.
+Go 1.27.5+, Node 24, Docker (test Samba; Windows labs in `dockur/windows` containers, on KVM), Vagrant + VirtualBox (Samba labs). The frontend uses **Vite+** as the project's local
+CLI (`vite-plus` 1.10 in `devDependencies`; `vp dev/build/check/test` via `npm run …`), with no need for a global `vp`.
 
 ## Cycle
 
 ```bash
 make build            # npm ci + vp build → web/dist; dist/ad-manager and dist/desktop/ (the desktop app, built in Docker; dist/ is outside git)
 make test             # go vet + go test + vitest
-make check            # gofmt + vp check (oxfmt + oxlint)
+make check            # gofmt + vp check (oxfmt + oxlint) + scripts/toolchain-versions.sh (one Go and vite-plus version in every build file)
 make samba-up         # Samba AD 4.23 (Ubuntu 26.04, distro packages) at ldaps://127.0.0.1:6636
 make test-integration # tests against the test Samba (skipped if it is down)
 scripts/demo-seed.sh  # fictitious data for demos and screenshots

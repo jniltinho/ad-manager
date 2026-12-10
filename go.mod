@@ -1,6 +1,6 @@
 module ad-manager
 
-go 1.27.3
+go 1.27.5
 
 // The TLS certificate Samba generates has a negative serial number, which
 // Go ≥ 1.23 refuses. In production prefer a certificate of your own (ad.ca_file).
@@ -11,7 +11,7 @@ require (
 	github.com/hibiken/asynq v0.26.0
 	github.com/jcmturner/gokrb5/v8 v8.4.4
 	github.com/jniltinho/asynqmon v0.8.1
-	github.com/labstack/echo/v5 v5.4.2
+	github.com/labstack/echo/v5 v5.4.7
 	github.com/miekg/dns v1.1.73
 	github.com/modelcontextprotocol/go-sdk v1.8.0
 	github.com/oiweiwei/go-msrpc v1.6.4

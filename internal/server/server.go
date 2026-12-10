@@ -539,11 +539,15 @@ func moveTo(d directory, sam string, c *echo.Context) error {
 	return d.Move(sam, in.OU)
 }
 
-// param decodes a path parameter (Echo v5 hands over the raw segment).
+// param returns a path parameter decoded once: Echo matches on URL.RawPath when the request has one (the raw
+// segment, unescaped here) and otherwise on URL.Path, which is already decoded.
 func param(c *echo.Context, name string) string {
-	v, err := url.PathUnescape(c.Param(name))
-	if err != nil {
-		return c.Param(name)
+	v := c.Param(name)
+	if c.Request().URL.RawPath == "" {
+		return v
+	}
+	if u, err := url.PathUnescape(v); err == nil {
+		return u
 	}
 	return v
 }

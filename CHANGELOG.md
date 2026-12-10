@@ -5,7 +5,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-—
+### Added
+- Settings › Password policy: the domain's default password policy (complexity, length, history, minimum and maximum
+  age, lockout) is also a Settings tab (`?tab=password`), with the form of the Users dialog. With a maximum age above
+  0 the form says that passwords expire after that many days — the administrators' too; Samba provisions a domain
+  with 42 days.
+
+### Changed
+- Toolchain: Go 1.27.5 (security fixes to `net/http`, `encoding/json` and `mime`), Echo v5.4.7 (five releases with
+  advisories; the panel uses none of the affected middleware) and vite-plus 1.10.0 (Vitest 5.1.2, oxlint 1.97, oxfmt
+  0.82; eleven files reformatted).
+- `make check` and CI run `scripts/toolchain-versions.sh`: the Go version of `go.mod`, `desktop/go.mod` and the
+  desktop toolchain image, and the `vite`/`vitest` overrides against the installed vite-plus, must agree.
+
+### Fixed
+- A login or group name with a doubly encoded character in the URL (`%252F`, `%2541`) was decoded twice by the API.
 
 ## [0.30.0] — 2026-11-02
 

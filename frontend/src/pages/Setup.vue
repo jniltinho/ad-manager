@@ -556,9 +556,7 @@ function retry() {
               <Check v-if="plan.role === r.id" :size="14" class="ml-auto text-action" :aria-label="t('chosen')" />
             </span>
             <span class="mt-1 block text-[12px] text-fg-muted">{{ t(r.help) }}</span>
-            <span class="mt-1 block text-[12px]"
-              ><b>{{ t('When:') }}</b> {{ t(r.when) }}</span
-            >
+            <span class="mt-1 block text-[12px]"><b>{{ t('When:') }}</b> {{ t(r.when) }}</span>
           </span>
         </label>
       </fieldset>

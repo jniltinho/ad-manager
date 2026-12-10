@@ -129,8 +129,8 @@ function passwordDone() {
           </tbody>
         </table>
         <p class="px-3 py-1.5 text-[11px] text-fg-muted">
-          {{ t('Connected to') }} <code>{{ s.server }}</code
-          >. {{ t('Replication/SYSVOL are not checked here — use') }} <code>samba-tool drs showrepl</code>.
+          {{ t('Connected to') }} <code>{{ s.server }}</code>. {{ t('Replication/SYSVOL are not checked here — use') }}
+          <code>samba-tool drs showrepl</code>.
         </p>
       </section>
     </div>
@@ -154,8 +154,7 @@ function passwordDone() {
             <router-link to="/users?policy=1" class="act ml-auto">{{ t('view') }} <ChevronRight :size="12" /></router-link>
           </li>
           <li v-for="u in locked" :key="u.sam" class="flex items-center gap-2 px-3 py-2">
-            <span class="tag bg-err-fill text-on-err-fill">{{ t('locked') }}</span
-            >{{ u.name }} ({{ u.sam }})
+            <span class="tag bg-err-fill text-on-err-fill">{{ t('locked') }}</span>{{ u.name }} ({{ u.sam }})
             <button class="act ml-auto" @click="unlock(u.sam)"><LockOpen :size="12" /> {{ t('unlock') }}</button>
           </li>
           <li v-if="inactiveUsers.length" class="flex items-center gap-2 px-3 py-2">

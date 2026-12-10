@@ -75,9 +75,7 @@ const netbios = () => brand.netbios || domain().split('.')[0].toUpperCase()
           </template>
           <div class="ad">
             <div class="ad-title">Active Directory</div>
-            <div class="ad-domain">
-              {{ netbios() }} <span>({{ domain() }})</span>
-            </div>
+            <div class="ad-domain">{{ netbios() }} <span>({{ domain() }})</span></div>
           </div>
         </div>
         <template v-if="token">
@@ -86,9 +84,7 @@ const netbios = () => brand.netbios || domain().split('.')[0].toUpperCase()
             <tbody>
               <tr>
                 <td class="title">{{ t('User') }}</td>
-                <td class="input who">
-                  {{ link.name || link.user }} <span>({{ link.user }})</span>
-                </td>
+                <td class="input who">{{ link.name || link.user }} <span>({{ link.user }})</span></td>
               </tr>
               <tr>
                 <td class="title">
@@ -138,9 +134,8 @@ const netbios = () => brand.netbios || domain().split('.')[0].toUpperCase()
           {{ t('Single-use link, valid until {date}. Your current password no longer works.', { date: formatDate(link.expires) }) }}
         </p>
         <p v-if="!token" class="hint">
-          {{ t('Use') }} <code>{{ t('user') }}</code
-          >, <code>{{ t('user') }}@{{ domain() }}</code> {{ t('or') }} <code>{{ netbios() }}\{{ t('user') }}</code
-          >.<br />
+          {{ t('Use') }} <code>{{ t('user') }}</code>, <code>{{ t('user') }}@{{ domain() }}</code> {{ t('or') }}
+          <code>{{ netbios() }}\{{ t('user') }}</code>.<br />
           {{ t('Domain administrators only; every action is audited.') }}
         </p>
         <p v-if="platform.configure" class="langs">

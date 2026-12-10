@@ -34,13 +34,9 @@ async function create() {
   <Modal :title="t('New OU')" :busy="busy" :ok="t('Create')" @close="emit('close')" @submit="create">
     <div class="space-y-3">
       <div>
-        <label class="lbl" for="on">{{ t('Name') }}</label
-        ><input id="on" v-model.trim="form.name" class="inp" required autofocus />
+        <label class="lbl" for="on">{{ t('Name') }}</label><input id="on" v-model.trim="form.name" class="inp" required autofocus />
       </div>
-      <div>
-        <label class="lbl" for="od">{{ t('Description') }}</label
-        ><input id="od" v-model="form.description" class="inp" />
-      </div>
+      <div><label class="lbl" for="od">{{ t('Description') }}</label><input id="od" v-model="form.description" class="inp" /></div>
       <div>
         <label class="lbl" for="op">{{ t('Inside') }}</label>
         <select id="op" v-model="form.parent" class="inp">

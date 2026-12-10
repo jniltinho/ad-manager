@@ -10,6 +10,7 @@ import {
   ImageUp,
   KeyRound,
   LoaderCircle,
+  LockKeyhole,
   Network,
   RefreshCw,
   RotateCcw,
@@ -24,6 +25,7 @@ import { languages, setLang, t } from '../i18n'
 import defaultLogo from '../assets/ad-manager-logo.png'
 import lightLogo from '../assets/ad-manager-logo-light.png'
 import LoadingNote from '../components/LoadingNote.vue'
+import PasswordPolicyForm from '../components/PasswordPolicyForm.vue'
 import { formatDate, spinner } from '../util'
 
 const route = useRoute()
@@ -31,9 +33,11 @@ const tabs = [
   ['general', 'General', SlidersHorizontal],
   ['company', 'Company', Building2],
   ['directory', 'Directory', Network],
+  ['password', 'Password policy', LockKeyhole],
   ['server', 'Panel server', Server],
   ['agents', 'Agents', KeyRound],
 ]
+const policyForm = ref(null)
 const tab = computed(() => (tabs.some(([id]) => id === route.query.tab) ? route.query.tab : 'general'))
 
 const form = ref(null)
@@ -427,9 +431,7 @@ const readonlyRows = computed(() => {
         </p>
         <div class="grid gap-x-4 gap-y-3 md:grid-cols-2">
           <div v-for="[k, label, ph] in confFields" :key="k">
-            <label class="lbl" :for="'c-' + k"
-              >{{ t(label) }} <span class="font-mono font-normal normal-case">{{ k }}</span></label
-            >
+            <label class="lbl" :for="'c-' + k">{{ t(label) }} <span class="font-mono font-normal normal-case">{{ k }}</span></label>
             <input
               :id="'c-' + k"
               v-model.trim="confForm[k]"
@@ -472,6 +474,17 @@ const readonlyRows = computed(() => {
             <RotateCcw :size="13" /> {{ t('Discard changes') }}
           </button>
         </div>
+      </form>
+    </section>
+
+    <section v-if="tab === 'password'" class="card max-w-[900px]">
+      <div class="card-h">{{ t("Domain's default password policy") }}</div>
+      <form class="space-y-3 p-3 text-[12px]" @submit.prevent="policyForm.save()">
+        <PasswordPolicyForm ref="policyForm" />
+        <button class="btn" :disabled="!policyForm?.p || policyForm.busy">
+          <LoaderCircle v-if="policyForm?.busy" :size="14" class="motion-safe:animate-spin" /><Check v-else :size="14" />
+          {{ t('Save policy') }}
+        </button>
       </form>
     </section>
 

@@ -30,8 +30,7 @@ async function save() {
   <Modal :title="ag.id ? t('Server {name}', { name: ag.name }) : t('New file server')" :busy="busy" @close="emit('close')" @submit="save">
     <div class="space-y-3">
       <div>
-        <label class="lbl" for="an">{{ t('Name') }}</label
-        ><input id="an" v-model.trim="ag.name" class="inp" placeholder="fs01" required />
+        <label class="lbl" for="an">{{ t('Name') }}</label><input id="an" v-model.trim="ag.name" class="inp" placeholder="fs01" required />
       </div>
       <div>
         <label class="lbl" for="au">{{ t('Agent URL') }}</label

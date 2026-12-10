@@ -74,9 +74,7 @@ function closeAlert() {
       <div class="pnl-head">{{ dialogState.typed.title }}</div>
       <div class="pnl-body">
         <p class="mb-2 font-semibold text-err">{{ dialogState.typed.msg }}</p>
-        <p class="mb-1">
-          {{ t('Type') }} <strong>{{ dialogState.typed.expected }}</strong> {{ t('to confirm:') }}
-        </p>
+        <p class="mb-1">{{ t('Type') }} <strong>{{ dialogState.typed.expected }}</strong> {{ t('to confirm:') }}</p>
         <input ref="typedInput" v-model="dialogState.typed.value" class="inp" autocomplete="off" />
       </div>
       <div class="pnl-foot">

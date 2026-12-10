@@ -94,6 +94,8 @@ async function setup(page, info) {
   await page.route('**/api/agents/*/sizes*', json({ sizes: { Financeiro: 5583457484, Publico: 734003200 } }))
   // added after the HAR was recorded: the import credential (Settings), none kept
   await page.route('**/api/settings/import-credential', json({ user: '', set: false }))
+  // added after the HAR was recorded: config.toml's [ad] keys (Settings › Directory), no local agent
+  await page.route('**/api/settings/config', json({ values: {}, env: {}, agent: null }))
   await page.route(`**/api/password-link/${VALID}`, (r) =>
     json(r.request().method() === 'POST' ? {} : { user: 'diego.rocha', name: 'Diego Rocha', expires: '2026-10-19T09:30:00-03:00' })(r),
   )
@@ -374,10 +376,12 @@ test('states', async ({ page }, info) => {
     .first()
     .click()
   await shot(page, 'groups-new', 'dialog[open]')
+  await holdToasts(page, true)
   await page.locator('dialog[open] button[type="submit"], dialog[open] .pnl-foot .btn').last().click()
-  // the rejected field also raises its error toast (it hides itself after 4 s)
+  // the rejected field also raises its error toast (held: capturing every theme takes longer than its 4 s)
   await shot(page, 'groups-new-invalid', 'dialog[open] .inp.invalid', true)
   await page.keyboard.press('Escape')
+  await holdToasts(page, false)
   await expect(page.locator('.toast.err')).toHaveCount(0, { timeout: 10000 })
   // flat look (Settings) over every theme
   await page.evaluate(() => (document.documentElement.dataset.flat = 'true'))

@@ -196,10 +196,7 @@ async function submit() {
         <label class="lbl" for="sn">{{ t('Share name') }}</label
         ><input id="sn" v-model.trim="form.name" class="inp" maxlength="80" required :readonly="form.editing" :autofocus="!form.editing" />
       </div>
-      <div>
-        <label class="lbl" for="sc">{{ t('Comment') }}</label
-        ><input id="sc" v-model="form.comment" class="inp" maxlength="200" />
-      </div>
+      <div><label class="lbl" for="sc">{{ t('Comment') }}</label><input id="sc" v-model="form.comment" class="inp" maxlength="200" /></div>
       <div class="col-span-2">
         <label class="lbl" for="sp">{{ t('Folder') }}</label>
         <input v-if="form.editing" id="sp" :value="form.path" class="inp font-mono" readonly />

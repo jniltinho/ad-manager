@@ -92,7 +92,7 @@ demo environment: the all-in-one image
 
 ### Settings, language, API and queues
 
-| Settings (tabs: General, Company, Directory, Panel server, Agents) | Portuguese UI |
+| Settings (tabs: General, Company, Directory, Password policy, Panel server, Agents) | Portuguese UI |
 |---|---|
 | ![Settings](17-settings.png) | ![Português](18-portuguese-users.png) |
 
@@ -103,6 +103,10 @@ demo environment: the all-in-one image
 | QHD (2560 × 1440, automatic zoom) | Settings › Directory (`config.toml` `[ad]`, applied by the agent) |
 |---|---|
 | ![QHD](20-qhd.png) | ![Directory](36-settings-directory.png) |
+
+| Settings › Password policy (maximum age: when passwords expire) | |
+|---|---|
+| ![Password policy](37-settings-password-policy.png) | |
 
 ### Browser-based setup
 

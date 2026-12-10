@@ -38,9 +38,10 @@ test-integration:
 	go test -tags=integration ./... -count=1
 
 check:
-	gofmt -l $$(find . -name '*.go' -not -path './third_party/*' -not -path './node_modules/*' -not -path './frontend/node_modules/*' -not -path './desktop/.cache/*') | (! grep .)  # third_party: upstream code as is
+	gofmt -l $$(find . -name '*.go' -not -path './third_party/*' -not -path './node_modules/*' -not -path './frontend/node_modules/*' -not -path './desktop/.cache/*' -not -path './.claude/*') | (! grep .)  # third_party: upstream code as is
 	CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o /dev/null .  # the CLI still builds for windows (from source)
 	cd frontend && npm run check
+	scripts/toolchain-versions.sh  # one Go version and vite-plus's own vite/vitest in every build file
 
 # Local panel against the AD_URL from the environment (HTTP on loopback only).
 run: server
@@ -51,13 +52,13 @@ dev:
 	cd frontend && npm run dev
 
 docker-build:
-	docker build --build-arg VERSION=$(VERSION) --build-arg COMMIT=$(COMMIT) --build-arg BUILDTIME=$(BUILDTIME) -t $(BINARY):$(VERSION) -t $(BINARY):latest .
+	docker build --pull --build-arg VERSION=$(VERSION) --build-arg COMMIT=$(COMMIT) --build-arg BUILDTIME=$(BUILDTIME) -t $(BINARY):$(VERSION) -t $(BINARY):latest .
 
 # All-in-one demo image (docs/docker.md): Samba 4 AD domain + panel + agent. docker-push sends it to Docker Hub
 # (docker login first); IMAGE=other/name to publish elsewhere.
 IMAGE ?= jniltinho/ad-manager
 docker-allinone:
-	docker build -f docker/allinone/Dockerfile --build-arg VERSION=$(VERSION) --build-arg COMMIT=$(COMMIT) --build-arg BUILDTIME=$(BUILDTIME) -t $(IMAGE):$(VERSION:v%=%) -t $(IMAGE):latest .
+	docker build --pull -f docker/allinone/Dockerfile --build-arg VERSION=$(VERSION) --build-arg COMMIT=$(COMMIT) --build-arg BUILDTIME=$(BUILDTIME) -t $(IMAGE):$(VERSION:v%=%) -t $(IMAGE):latest .
 
 docker-push: docker-allinone
 	docker push $(IMAGE):$(VERSION:v%=%)

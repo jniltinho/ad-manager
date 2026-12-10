@@ -63,9 +63,7 @@ async function remove(o) {
 
 <template>
   <div class="mb-3 flex items-center gap-2">
-    <span class="text-[12px] text-fg-muted"
-      >{{ t('Organizational units and default containers of') }} <b>{{ auth.domain }}</b></span
-    >
+    <span class="text-[12px] text-fg-muted">{{ t('Organizational units and default containers of') }} <b>{{ auth.domain }}</b></span>
     <button class="btn-ghost ml-auto" @click="gpos = true"><FileCog :size="13" /> GPOs</button>
     <button class="btn" @click="draft = { name: '', description: '', parent: '' }"><FolderPlus :size="13" /> {{ t('New OU') }}</button>
   </div>

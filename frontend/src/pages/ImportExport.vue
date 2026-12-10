@@ -367,8 +367,7 @@ function downloadPasswords() {
         </div>
         <div v-else-if="mode === 'folders'" class="space-y-3 p-3">
           <p v-if="!servers.length" class="text-[12px] text-fg-muted">
-            {{ t('Register a file server under') }} <router-link to="/shares" class="underline">{{ t('Shares') }}</router-link
-            >.
+            {{ t('Register a file server under') }} <router-link to="/shares" class="underline">{{ t('Shares') }}</router-link>.
           </p>
           <template v-else>
             <div>
@@ -424,8 +423,7 @@ function downloadPasswords() {
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="lbl" for="od">{{ t('Domain') }}</label
-              ><input id="od" v-model.trim="source.domain" class="inp" required />
+              <label class="lbl" for="od">{{ t('Domain') }}</label><input id="od" v-model.trim="source.domain" class="inp" required />
             </div>
             <div>
               <label class="lbl" for="ous">{{ t('User') }}</label

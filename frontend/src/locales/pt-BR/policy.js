@@ -1,4 +1,4 @@
-// pt-BR for the password policy dialog (Users).
+// pt-BR for the password policy form (Users dialog and Settings › Password policy).
 export default {
   'Minimum length': 'Tamanho mínimo',
   characters: 'caracteres',
@@ -22,4 +22,6 @@ export default {
   'Recommended: complexity on, at least 8 characters and lockout after 10 attempts — after the cutover to Samba.':
     'Recomendado: complexidade ligada, mínimo de 8 caracteres e bloqueio após 10 tentativas — depois do corte para o Samba.',
   'Save policy': 'Salvar política',
+  "Passwords expire after {n} days — the administrators' too, unless the account is set to never expire. Samba provisions a domain with 42 days.":
+    'As senhas expiram após {n} dias — as dos administradores também, a não ser que a conta esteja marcada para nunca expirar. O Samba provisiona o domínio com 42 dias.',
 }

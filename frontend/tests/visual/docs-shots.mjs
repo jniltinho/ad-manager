@@ -363,6 +363,14 @@ const shots = [
     },
   ],
   [
+    '37-settings-password-policy',
+    async () => {
+      await go('/settings?tab=password')
+      await page.locator('#max_age_days').waitFor()
+      await snap('37-settings-password-policy')
+    },
+  ],
+  [
     '24-swagger',
     async () => {
       await go('/swagger')
