@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+—
+
+## [0.31.1] — 2026-12-12
+
+**Echo v5.5.0: a backup download that fails is an error, not an empty file.**
+
 ### Changed
 - Echo v5.5.0 (from v5.4.7). Go stays on 1.27.5, the newest release.
 - A JSON body sent with a mixed-case media type (`Content-Type: Application/JSON`) is accepted by the login and the
