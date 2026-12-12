@@ -5,7 +5,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-—
+### Changed
+- Echo v5.5.0 (from v5.4.7). Go stays on 1.27.5, the newest release.
+- A JSON body sent with a mixed-case media type (`Content-Type: Application/JSON`) is accepted by the login and the
+  agent's backup start; it was rejected.
+
+### Fixed
+- A backup or quarantine file download whose agent fails before the first byte answered an empty `200 OK`, and the
+  browser saved a zero-byte file as the backup; it is now an error (Echo v5.5.0 sends the status with the first
+  chunk).
 
 ## [0.31.0] — 2026-12-10
 
